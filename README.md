@@ -12,27 +12,24 @@ Reconstruct high-resolution novel views from low-resolution multi-view images us
 ## Setup (one-time)
 
 ```bash
-git clone --recursive https://github.com/YOUR_USERNAME/3dgs-superres.git
-cd 3dgs-superres
+git clone --recursive https://github.com/ItsKowshik/CV_Project.git
+cd CV_Project
 
-
-
-
-Create conda env
+# Create conda env
 micromamba create -n main python=3.11 -y
 micromamba activate main
 
-Install PyTorch with CUDA 12.8
+# Install PyTorch with CUDA 12.8
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 
-Run full setup (CUDA extensions, deps, COLMAP, model weights)
+# Run full setup (CUDA extensions, deps, COLMAP, model weights)
 bash scripts/setup_env.sh
-
-text
+```
 
 ## Dataset
 
 Download `ee-5178-3-d-gaussian-splatting-super-resolution-challenge.zip` from the competition page and place as:
+```text
 data/raw/competition/
 ├── aeroplane/images/
 ├── bike/images/, sparse/
@@ -42,8 +39,7 @@ data/raw/competition/
 ├── firehydrant/images/, sparse/
 ├── still3/images/
 └── toy/images/, sparse/
-
-text
+```
 
 ## Run Full Pipeline
 
@@ -62,15 +58,16 @@ Then generate the submission CSV:
 ```bash
 python imgs2csv.py
 ```
+`imgs2csv.py` is not in this repository. `scripts/full_pipeline.sh` looks for it under `data/` and `scripts/`, so copy it from the competition download to the repository root first.
 
 ## Score Formula
-Score = 0.5 × SSIM + 0.5 × (PSNR / 30)
 
-text
+```text
+Score = 0.5 × SSIM + 0.5 × (PSNR / 30)
+```
 
 ## Baseline Results (7k iters, no SR)
 
 | Scene | PSNR (test) |
 |-------|------------|
 | bike  | 18.68 dB   |
-EOF
